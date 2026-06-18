@@ -32,10 +32,15 @@ Converts a quote into a strict state machine of execution steps.
   "to_chain": 42161,
   "amount": "1000000000",
   "slippage_bps": 50,
+  "fee": {
+    "recipient": "0xFeeRecipientAddress",
+    "bps": 20,
+    "on_destination": false
+  },
   "wallets": {
     "evm": "0xYourWalletAddress"
   }
 }
 ```
 
-The response will contain an array of `steps` (like `approve_erc20`, `evm_transaction`, or `solana_instruction`). Client applications must iterate over these steps sequentially, executing them on the appropriate blockchains.
+The response will contain an array of `steps` (like `approve_erc20`, `evm_transaction`, or `solana_instruction`). Client applications must iterate over these steps sequentially, executing them on the appropriate blockchains. If a fee was configured, the response will also include `fee_amount` and `fee_token` fields denoting the final output tokens routed to the `recipient`.
