@@ -1,0 +1,11 @@
+---
+layout: null
+permalink: /llms.txt
+---
+# SureRoute Documentation
+SureRoute is a high-performance routing engine for cross-chain liquidity.
+
+{% for page in site.html_pages %}
+## {{ page.title }}
+{{ page.content | strip_html | strip_newlines }}
+{% endfor %}
